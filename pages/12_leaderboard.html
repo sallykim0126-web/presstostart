@@ -46,7 +46,7 @@ html, body {
   left: 50%;
   top: 50%;
 
-  transform: translate(-50%, -50%) scale(var(--scale, 1));
+  transform: translate(calc(-50% + var(--paper-offset, 0px)), -50%) scale(var(--scale, 1));
   transform-origin: center;
 
   perspective: 1900px;
@@ -355,6 +355,7 @@ const SETTINGS = {
 
 RANK_START_Y: 270,
 RANK_GAP: 54,
+RANK_DENSE_GAP: 28,
 
 RANK_X: 710,        // ★ 순위 번호
 PLAYER_X: 783,      // PLAYER / YOU
@@ -423,19 +424,18 @@ const smooth = v => {
 // 화면 크기 자동 조절
 // ==========================================
 
-function scaleScene() {
+function scaleScene(t = 0, folderX = 0) {
+  const cover = Math.max(innerWidth / 1920, innerHeight / 1080);
+  const paperScale = Math.min(cover, innerWidth / 760);
+  const reveal = paperScale < cover ? smooth((t - 0.5) / 0.22) : 0;
+  const scale = cover + (paperScale - cover) * reveal;
+  const paperCenter = 960 + folderX;
 
-  const value = Math.max(
-    innerWidth / 1920,
-    innerHeight / 1080
-  );
-
-  scene.style.setProperty("--scale", value);
+  scene.style.setProperty("--scale", scale);
+  scene.style.setProperty("--paper-offset", ((960 - paperCenter) * scale * reveal) + "px");
 }
 
-window.addEventListener("resize", scaleScene);
-scaleScene();
-
+window.addEventListener("resize", () => draw(folderProgress));
 
 // ==========================================
 // 폴더 넘기기 애니메이션
@@ -446,6 +446,8 @@ function draw(t) {
   const x =
     SETTINGS.START_X +
     (SETTINGS.END_X - SETTINGS.START_X) * smooth(t);
+
+  scaleScene(t, x);
 
   group.style.transform =
     `translate3d(${x}px, 0, 0)`;
@@ -607,70 +609,65 @@ function addCell(value, x, y, isYou = false) {
 // ★ 순위 생략 + 본인 순위 표시 ★
 // ======================================
 
-function renderRanks(data) {
+const RANK_ROW_LIMIT = 20;
+const TOP_RANK_COUNT = 10;
+const BOTTOM_RANK_COUNT = 5;
+const GAP_ROW_COUNT = 2;
 
-  rankRows.replaceChildren();
+function selectRankRows(data) {
+  const sorted = [...data].sort((a, b) => Number(a.rank) - Number(b.rank));
+  if (sorted.length <= RANK_ROW_LIMIT) return sorted;
 
-  const sorted = [...data].sort(
-    (a, b) => Number(a.rank) - Number(b.rank)
+  const lastBlock = sorted.length - BOTTOM_RANK_COUNT;
+  const myIndex = sorted.findIndex(item => item.is_you === true);
+  const visible = sorted.map((_, index) =>
+    index < TOP_RANK_COUNT || index >= lastBlock || index === myIndex
   );
 
-  // 입력한 코드에 해당하는 사용자 찾기
-  const mine = sorted.find(item => item.is_you === true);
+  function composeRows() {
+    const rows = [];
+    let firstOmitted = 0;
+    for (let index = 0; index < sorted.length; index++) {
+      if (!visible[index]) continue;
 
-  let selected = [];
+      const omitted = index - firstOmitted;
+      if (omitted <= GAP_ROW_COUNT) {
+        rows.push(...sorted.slice(firstOmitted, index));
+      } else {
+        for (let line = 0; line < GAP_ROW_COUNT; line++) rows.push({ gap: true });
+      }
+      rows.push(sorted[index]);
+      firstOmitted = index + 1;
+    }
+    return rows;
+  }
 
-  // 본인이 10위 밖에 있다면
-  if (mine && Number(mine.rank) > 10) {
-
-  // 1~9위 + ... + 본인 순위
-  selected = [
-    ...sorted.slice(0, 9),
-    mine
-  ];
-
-} else {
-
-  // 본인이 10위 이내이거나 코드가 없는 경우
-  selected = sorted.slice(0, 10);
-
+  let rows = composeRows();
+  // Use spare lines to extend the top group when YOU is already near an end.
+  for (let index = TOP_RANK_COUNT; rows.length < RANK_ROW_LIMIT && index < lastBlock; index++) {
+    if (visible[index]) continue;
+    visible[index] = true;
+    rows = composeRows();
+  }
+  return rows;
 }
 
-  // 중간에 생략된 순위가 있으면 ... 추가
-  const display = [];
-  let previousRank = 0;
-
-  selected.forEach(item => {
-
-    const currentRank = Number(item.rank);
-
-    if (
-      previousRank !== 0 &&
-      currentRank > previousRank + 1
-    ) {
-      display.push({ gap: true });
-    }
-
-    display.push(item);
-    previousRank = currentRank;
-
-  });
-
-  // ======================================
-  // 종이에 출력
-  // ======================================
+function renderRanks(data) {
+  rankRows.replaceChildren();
+  const display = selectRankRows(data);
+  const rowGap = display.length > 10 ? SETTINGS.RANK_DENSE_GAP : SETTINGS.RANK_GAP;
 
   display.forEach((item, index) => {
 
     const y =
       SETTINGS.RANK_START_Y +
-      index * SETTINGS.RANK_GAP;
+      index * rowGap;
 
     // 생략된 순위
     if (item.gap) {
 
       addCell(
-        "…",
+        ":",
         SETTINGS.RANK_X,
         y
       );
