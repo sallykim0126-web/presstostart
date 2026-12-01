@@ -78,7 +78,11 @@ body {
 }
 
 /* 마우스 클릭 영역 */
-#leftNormal, #leftPressed, #rightNormal, #rightPressed {
+#leftNormal, #leftPressed {
+  translate: calc(var(--mouse-art-width) * 0.03) calc(var(--mouse-art-height) * -0.03);
+}
+
+#rightNormal, #rightPressed {
   translate: 0 calc(var(--mouse-art-height) * -0.03);
 }
 
@@ -96,19 +100,15 @@ body {
 
 /* 왼쪽 마우스 */
 #leftHit {
-  left: 12.5%;
+  left: 15.5%;
   top: 29%;
   width: 20.5%;
   height: 58%;
 }
 
 /* 오른쪽 마우스 */
-#rightNormal, #rightPressed {
-  translate: calc(var(--mouse-art-width) * 0.03) calc(var(--mouse-art-height) * -0.03);
-}
-
 #rightHit {
-  left: 68.5%;
+  left: 65.5%;
   top: 27%;
   width: 22.5%;
   height: 62%;
