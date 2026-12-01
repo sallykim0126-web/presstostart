@@ -9,6 +9,7 @@
 <title>EFFORT — 13</title>
 
 <link rel="stylesheet" href="../assets/fonts/presto-fonts.css">
+<link rel="stylesheet" href="../assets/paper-rank.css">
 <style>
 * {
   box-sizing: border-box;
@@ -138,35 +139,13 @@ html, body {
 
 /* 종이의 기울기에 맞춰 회전 */
 #leaderData {
+  --rank-font-size: 22px;
   position: absolute;
   inset: 0;
 
   transform: rotate(3.4deg);
   transform-origin: 760px 340px;
 }
-
-/* 각각의 리더보드 데이터 */
-.leaderCell13 {
-  position: absolute;
-
-  font-family: "IBM Plex Mono",
-               "Courier New",
-               monospace;
-
-  font-size: 18px;
-  font-weight: 600;
-  color: #242424;
-
-  white-space: nowrap;
-  transform: translate(-50%, -50%);
-}
-
-/* 사용자 본인 강조 */
-.leaderCell13.you {
-  color: #1717dc;
-  font-weight: 700;
-}
-
 
 /* ==================================
    리더보드 종이 슬라이드
@@ -282,6 +261,7 @@ html, body {
 <script src="../assets/project-sounds.js?v=office-loop"></script>
 <script src="../assets/project-scroll-hint.js?v=2"></script>
 <script src="../assets/project-blink.js"></script>
+<script src="../assets/leaderboard-rows.js?v=players20"></script>
 </head>
 
 <body>
@@ -700,7 +680,8 @@ if (window.parent === window) {
 const RANK13 = {
 
   START_Y: 347,
-  GAP: 81,
+  GAP: 59,
+  DENSE_GAP: 29,
 
   RANK_X: 715,
   PLAYER_X: 830,
@@ -708,9 +689,7 @@ const RANK13 = {
   STARTING_X: 1085,
   EFFICIENCY_X: 1265,
   EVENT_X: 1415,
-  TIME_X: 1520,
-
-  FONT_SIZE: 25
+  TIME_X: 1520
 };
 
 const leaderDataScale =
@@ -749,14 +728,12 @@ function addLeaderCell13(value, x, y, isYou = false) {
   const cell = document.createElement("span");
 
   cell.className =
-    "leaderCell13" + (isYou ? " you" : "");
+    "paper-rank-cell" + (isYou ? " you" : "");
 
   cell.textContent = String(value ?? "");
 
   cell.style.left = x + "px";
   cell.style.top = y + "px";
-  cell.style.fontSize =
-    RANK13.FONT_SIZE + "px";
 
   leaderData.appendChild(cell);
 }
@@ -769,47 +746,16 @@ function renderRanks13(data) {
 
   leaderData.replaceChildren();
 
-  const sorted = [...data].sort(
-    (a, b) => Number(a.rank) - Number(b.rank)
-  );
-
-  const mine = sorted.find(
-    item => item.is_you === true
-  );
-
-  let selected;
-
-  // 사용자가 10위 밖이면
-  // 상위 8명 + ... + 사용자 표시
-  if (mine && Number(mine.rank) > 10) {
-
-    selected = [
-      ...sorted.slice(0, 8),
-      { gap: true },
-      mine
-    ];
-
-  } else {
-
-    selected = sorted.slice(0, 10);
-
-  }
+  const selected = selectRankRows(data);
+  const rowGap = selected.length > 10
+    ? Math.min(RANK13.GAP, RANK13.DENSE_GAP * 19 / (selected.length - 1))
+    : RANK13.GAP;
 
   selected.forEach((item, index) => {
+    const y = RANK13.START_Y + index * rowGap;
 
-    const y =
-      RANK13.START_Y +
-      index * RANK13.GAP;
-
-    // 생략된 순위
     if (item.gap) {
-
-      addLeaderCell13(
-        "...",
-        RANK13.PLAYER_X,
-        y
-      );
-
+      addLeaderCell13(":", RANK13.RANK_X, y);
       return;
     }
 

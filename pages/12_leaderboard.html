@@ -7,6 +7,7 @@
 <title>EFFORT — LEADERBOARD FOLDER</title>
 
 <link rel="stylesheet" href="../assets/fonts/presto-fonts.css">
+<link rel="stylesheet" href="../assets/paper-rank.css">
 <style>
 * {
   box-sizing: border-box;
@@ -115,23 +116,6 @@ html, body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-}
-
-.rankCell {
-  position: absolute;
-  color: #242424;
-
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 18px;
-  font-weight: 600;
-
-  white-space: nowrap;
-  transform: translate(-50%, -50%);
-}
-
-.rankCell.you {
-  color: #1717dc;
-  font-weight: 700;
 }
 
 /* 종이 클릭 영역 */
@@ -366,7 +350,6 @@ EFFICIENCY_X: 1045,
 EVENT_X: 1140,
 TIME_X: 1208,
 
-RANK_FONT_SIZE: 17,
 RANK_ROTATE: 3.3,
 RANK_MOVE_X: 0,
 RANK_MOVE_Y: 9,     // 숫자 전체 상하 이동
@@ -588,15 +571,12 @@ function addCell(value, x, y, isYou = false) {
   const cell = document.createElement("span");
 
   cell.className =
-    "rankCell" + (isYou ? " you" : "");
+    "paper-rank-cell" + (isYou ? " you" : "");
 
   cell.textContent = String(value ?? "");
 
   cell.style.left = x + "px";
   cell.style.top = y + "px";
-
-  cell.style.fontSize =
-    SETTINGS.RANK_FONT_SIZE + "px";
 
   rankRows.appendChild(cell);
 }

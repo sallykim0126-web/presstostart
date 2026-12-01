@@ -1,0 +1,13 @@
+/* Live data printed on the paper leaderboard. */
+.paper-rank-cell {
+  position: absolute;
+  color: #242424;
+  font: 400 var(--rank-font-size, 16px)/1.15 "IBM Plex Mono", monospace;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.paper-rank-cell.you {
+  color: #1717dc;
+}
