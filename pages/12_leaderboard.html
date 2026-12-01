@@ -332,6 +332,7 @@ html, body {
   </div>
 </section>
 
+<script src="../assets/leaderboard-rows.js?v=players20"></script>
 <script>
 
 // ==========================================
@@ -609,53 +610,10 @@ function addCell(value, x, y, isYou = false) {
 // ★ 순위 생략 + 본인 순위 표시 ★
 // ======================================
 
-const RANK_ROW_LIMIT = 20;
-const TOP_RANK_COUNT = 10;
-const BOTTOM_RANK_COUNT = 5;
-const GAP_ROW_COUNT = 2;
-
-function selectRankRows(data) {
-  const sorted = [...data].sort((a, b) => Number(a.rank) - Number(b.rank));
-  if (sorted.length <= RANK_ROW_LIMIT) return sorted;
-
-  const lastBlock = sorted.length - BOTTOM_RANK_COUNT;
-  const myIndex = sorted.findIndex(item => item.is_you === true);
-  const visible = sorted.map((_, index) =>
-    index < TOP_RANK_COUNT || index >= lastBlock || index === myIndex
-  );
-
-  function composeRows() {
-    const rows = [];
-    let firstOmitted = 0;
-    for (let index = 0; index < sorted.length; index++) {
-      if (!visible[index]) continue;
-
-      const omitted = index - firstOmitted;
-      if (omitted <= GAP_ROW_COUNT) {
-        rows.push(...sorted.slice(firstOmitted, index));
-      } else {
-        for (let line = 0; line < GAP_ROW_COUNT; line++) rows.push({ gap: true });
-      }
-      rows.push(sorted[index]);
-      firstOmitted = index + 1;
-    }
-    return rows;
-  }
-
-  let rows = composeRows();
-  // Use spare lines to extend the top group when YOU is already near an end.
-  for (let index = TOP_RANK_COUNT; rows.length < RANK_ROW_LIMIT && index < lastBlock; index++) {
-    if (visible[index]) continue;
-    visible[index] = true;
-    rows = composeRows();
-  }
-  return rows;
-}
-
 function renderRanks(data) {
   rankRows.replaceChildren();
   const display = selectRankRows(data);
-  const rowGap = display.length > 10 ? SETTINGS.RANK_DENSE_GAP : SETTINGS.RANK_GAP;
+  const rowGap = display.length > 10 ? SETTINGS.RANK_DENSE_GAP * 19 / (display.length - 1) : SETTINGS.RANK_GAP;
 
   display.forEach((item, index) => {
 

@@ -168,7 +168,7 @@ const blink =
 
 
 let currentPage = 0;
-const sceneURL = path => path + '?v=timing-6';
+const sceneURL = path => path + (['pages/02_effort.html', 'pages/12_leaderboard.html'].includes(path) ? '?v=players20' : '?v=timing-6');
 
 frame.addEventListener('load', () => warmNextPage(currentPage), { once: true });
 

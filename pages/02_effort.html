@@ -371,6 +371,7 @@ font: clamp(14px, 1.2vw, 20px) monospace;
 
   </div>
 </div>
+<script src="../assets/leaderboard-rows.js?v=players20"></script>
 <script>
 const scroll=document.querySelector('#scroll');
 const scene=document.querySelector('#scene');
@@ -565,10 +566,8 @@ function renderRanks(data) {
     return;
   }
 
-  const sorted = [...data].sort((a, b) => Number(a.rank) - Number(b.rank));
-  const display = sorted.filter(item => Number(item.rank) <= 20);
-  const mine = sorted.find(item => item.is_you);
-  if (mine && Number(mine.rank) > 20) display.push({gap:true}, mine);
+  const display = selectRankRows(data);
+  const mine = display.find(item => item.is_you);
 
   const spacing = Math.min(
     57,
