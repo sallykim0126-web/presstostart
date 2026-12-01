@@ -316,7 +316,6 @@ html, body {
   </div>
 </section>
 
-<script src="../assets/leaderboard-rows.js?v=players20"></script>
 <script>
 
 // ==========================================
@@ -340,7 +339,6 @@ const SETTINGS = {
 
 RANK_START_Y: 270,
 RANK_GAP: 54,
-RANK_DENSE_GAP: 28,
 
 RANK_X: 710,        // ★ 순위 번호
 PLAYER_X: 783,      // PLAYER / YOU
@@ -592,26 +590,14 @@ function addCell(value, x, y, isYou = false) {
 
 function renderRanks(data) {
   rankRows.replaceChildren();
-  const display = selectRankRows(data);
-  const rowGap = display.length > 10 ? SETTINGS.RANK_DENSE_GAP * 19 / (display.length - 1) : SETTINGS.RANK_GAP;
+  const display = data.filter(item => Number(item.rank) >= 1 && Number(item.rank) <= 10)
+    .sort((a, b) => Number(a.rank) - Number(b.rank));
 
   display.forEach((item, index) => {
 
     const y =
       SETTINGS.RANK_START_Y +
-      index * rowGap;
-
-    // 생략된 순위
-    if (item.gap) {
-
-      addCell(
-        ":",
-        SETTINGS.RANK_X,
-        y
-      );
-
-      return;
-    }
+      index * SETTINGS.RANK_GAP;
 
     const isYou = item.is_you === true;
 
