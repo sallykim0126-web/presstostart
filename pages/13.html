@@ -261,7 +261,7 @@ html, body {
 <script src="../assets/project-sounds.js?v=office-loop"></script>
 <script src="../assets/project-scroll-hint.js?v=2"></script>
 <script src="../assets/project-blink.js"></script>
-<script src="../assets/leaderboard-rows.js?v=players20"></script>
+<script src="../assets/leaderboard-rows.js?v=rows10-spacing62"></script>
 </head>
 
 <body>
@@ -680,8 +680,7 @@ if (window.parent === window) {
 const RANK13 = {
 
   START_Y: 347,
-  GAP: 59,
-  DENSE_GAP: 29,
+  GAP: 62,
 
   RANK_X: 715,
   PLAYER_X: 830,
@@ -747,12 +746,9 @@ function renderRanks13(data) {
   leaderData.replaceChildren();
 
   const selected = selectRankRows(data);
-  const rowGap = selected.length > 10
-    ? Math.min(RANK13.GAP, RANK13.DENSE_GAP * 19 / (selected.length - 1))
-    : RANK13.GAP;
 
   selected.forEach((item, index) => {
-    const y = RANK13.START_Y + index * rowGap;
+    const y = RANK13.START_Y + index * RANK13.GAP;
 
     if (item.gap) {
       addLeaderCell13(":", RANK13.RANK_X, y);
