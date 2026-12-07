@@ -745,7 +745,7 @@ function renderRanks13(data) {
 
   leaderData.replaceChildren();
 
-  const selected = selectRankRows(data);
+  const selected = selectRankRows(data).slice(0, 10);
 
   selected.forEach((item, index) => {
     const y = RANK13.START_Y + index * RANK13.GAP;
