@@ -371,7 +371,7 @@ font: clamp(14px, 1.2vw, 20px) monospace;
 
   </div>
 </div>
-<script src="../assets/leaderboard-rows.js?v=players20"></script>
+<script src="../assets/leaderboard-rows.js?v=rows10-spacing62"></script>
 <script>
 const scroll=document.querySelector('#scroll');
 const scene=document.querySelector('#scene');
@@ -569,10 +569,7 @@ function renderRanks(data) {
   const display = selectRankRows(data);
   const mine = display.find(item => item.is_you);
 
-  const spacing = Math.min(
-    57,
-    684 / Math.max(1, display.length - 1)
-  );
+  const spacing = 62;
 
   display.forEach((item,i) => {
     const line = document.createElement('div');
@@ -582,7 +579,7 @@ function renderRanks(data) {
       + (item.gap ? ' gap' : '');
 
     line.style.top = (205 + i*spacing) + 'px';
-    line.style.height = Math.min(41, spacing) + 'px';
+    line.style.height = '41px';
 
     const values = item.gap
       ? ['···','','','','','','']
