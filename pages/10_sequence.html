@@ -404,7 +404,7 @@ body.crt-shutdown::after {
 
     
 /* ======================================
-   28.webp에서 아래로 스크롤해야 다음 화면
+   28.webp 말풍선이 보인 뒤 자동으로 다음 화면
 ====================================== */
 
 const introArt = document.getElementById("intro-art");
@@ -430,86 +430,12 @@ const introSceneVisible = new Promise(resolve => {
 });
 const introRevealDelay = introSceneVisible.then(() => wait(2500));
 
-let waitingForSequenceScroll = false;
 let showGlitchScrollHint = false;
 window.installProjectScrollHint(
-  () => waitingForSequenceScroll || showGlitchScrollHint,
+  () => showGlitchScrollHint,
   { dark: true }
 );
 
-function waitForIntroSwipe() {
-  waitingForSequenceScroll = true;
-  return new Promise(resolve => {
-
-    let touchStartY = 0;
-    let triggered = false;
-
-    function startTransition() {
-      if (triggered) return;
-      triggered = true;
-      waitingForSequenceScroll = false;
-
-      // 전환이 시작되면 이벤트 제거
-      window.removeEventListener("wheel", onWheel);
-      window.removeEventListener("touchstart", onTouchStart);
-      window.removeEventListener("touchend", onTouchEnd);
-      window.removeEventListener("keydown", onKeyDown);
-
-      resolve();
-    }
-
-    // 마우스 휠 / 트랙패드
-    function onWheel(e) {
-      if (e.deltaY > 10) {
-        e.preventDefault();
-        startTransition();
-      }
-    }
-
-    // 모바일 터치 시작
-    function onTouchStart(e) {
-      touchStartY = e.touches[0].clientY;
-    }
-
-    // 손가락을 위로 밀면 다음 화면
-    function onTouchEnd(e) {
-      const touchEndY = e.changedTouches[0].clientY;
-
-      if (touchStartY - touchEndY > 40) {
-        startTransition();
-      }
-    }
-
-    // 키보드로도 이동 가능
-    function onKeyDown(e) {
-      if (
-        e.key === "ArrowDown" ||
-        e.key === "PageDown" ||
-        e.key === " "
-      ) {
-        e.preventDefault();
-        startTransition();
-      }
-    }
-
-    window.addEventListener("wheel", onWheel, {
-      passive: false
-    });
-
-    window.addEventListener("touchstart", onTouchStart, {
-      passive: true
-    });
-
-    window.addEventListener("touchend", onTouchEnd, {
-      passive: true
-    });
-
-    window.addEventListener("keydown", onKeyDown);
-  });
-}
-
-
-    
 /* 28.webp → TRY HARDER 눈 깜박임 */
 
 const sequenceBlink =
@@ -844,7 +770,8 @@ async function playGlitchVideo() {
       await Promise.all([introArtReady, introRevealDelay]);
       introArt.hidden = false;
       window.projectSounds?.play("tryHarderImpact");
-      await waitForIntroSwipe();
+      // Let the speech bubble stay on screen, then begin automatically.
+      await wait(1500);
 
       await blinkTo(() => {
         document.getElementById("intro-screen").remove();
