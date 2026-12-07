@@ -265,6 +265,7 @@ html, body {
 </style>
 <script src="../assets/project-sounds.js?v=office-loop"></script>
 <script src="../assets/project-scroll-hint.js?v=2"></script>
+<script src="../assets/leaderboard-rows.js?v=rows10-spacing62"></script>
 </head>
 
 <body>
@@ -338,7 +339,7 @@ const SETTINGS = {
 // ======================================
 
 RANK_START_Y: 270,
-RANK_GAP: 54,
+RANK_GAP: 62,
 
 RANK_X: 710,        // ★ 순위 번호
 PLAYER_X: 783,      // PLAYER / YOU
@@ -590,14 +591,18 @@ function addCell(value, x, y, isYou = false) {
 
 function renderRanks(data) {
   rankRows.replaceChildren();
-  const display = data.filter(item => Number(item.rank) >= 1 && Number(item.rank) <= 10)
-    .sort((a, b) => Number(a.rank) - Number(b.rank));
+  const display = selectRankRows(data);
 
   display.forEach((item, index) => {
 
     const y =
       SETTINGS.RANK_START_Y +
       index * SETTINGS.RANK_GAP;
+
+    if (item.gap) {
+      addCell(":", SETTINGS.RANK_X, y);
+      return;
+    }
 
     const isYou = item.is_you === true;
 
