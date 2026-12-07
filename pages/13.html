@@ -759,7 +759,7 @@ function renderRanks13(data) {
 
     const playerLabel = isYou
       ? "YOU"
-      : "P" + String(item.rank).padStart(2, "0");
+      : "PLAYER " + item.rank;
 
     // 순위
     addLeaderCell13(
@@ -803,7 +803,7 @@ function renderRanks13(data) {
 
     // 이벤트
     addLeaderCell13(
-      `+${item.positive_events}/-${item.negative_events}`,
+      `+${item.positive_events} / -${item.negative_events}`,
       RANK13.EVENT_X,
       y,
       isYou
