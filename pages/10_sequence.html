@@ -837,9 +837,7 @@ async function playGlitchVideo() {
         const scale = 1 + 0.65 * (1 - 0.83 ** index);
         track.style.setProperty("--row-scale", scale);
         rows[index].style.visibility = "visible";
-        if (index < 4 || [6, 9, 12].includes(index)) {
-          window.projectSounds?.play("tryHarderRow", { toProgress: 0.22 });
-        }
+        window.projectSounds?.play("tryHarderRow", { toProgress: 0.22 });
       }
 
       await Promise.all([introArtReady, introRevealDelay]);
