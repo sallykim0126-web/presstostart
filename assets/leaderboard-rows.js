@@ -2,13 +2,14 @@
 // how much of this list is visible without squeezing the rows.
 function selectRankRows(data) {
   const sorted = [...data].sort((a, b) => Number(a.rank) - Number(b.rank));
-  if (sorted.length <= 10) return sorted;
+  if (sorted.length <= 15) return sorted;
 
   const selected = new Set();
-  for (let i = 0; i < 6; i++) selected.add(i);
-  for (let i = sorted.length - 3; i < sorted.length; i++) selected.add(i);
+  for (let i = 0; i < 10; i++) selected.add(i);
 
   const mine = sorted.findIndex(player => player.is_you === true);
+  const tailCount = mine >= 10 && mine < sorted.length - 5 ? 4 : 5;
+  for (let i = sorted.length - tailCount; i < sorted.length; i++) selected.add(i);
   if (mine >= 0) selected.add(mine);
 
   const rows = [];
