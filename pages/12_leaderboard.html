@@ -134,6 +134,19 @@ html, body {
   display: block;
 }
 
+/* Papers from the opened folder peek out behind its closed cover. */
+#closedPapers {
+  position: absolute;
+  left: 15px;
+  top: -50px;
+  width: 1920px;
+  height: 1080px;
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+  clip-path: inset(0 0 0 545px);
+}
+
 /* ========================================
    폴더 앞면 — 32-01
    ======================================== */
@@ -296,6 +309,14 @@ html, body {
           <img data-src="../assets/32-02.png" decoding="async" alt="">
         </div>
 
+        <!-- 닫힌 표지 뒤로 튀어나온 같은 종이 더미 -->
+        <img
+          id="closedPapers"
+          src="../assets/32-03.png"
+          decoding="async"
+          alt=""
+        >
+
         <!-- 폴더 앞면 -->
         <img
   id="front"
@@ -376,6 +397,7 @@ const scene = document.getElementById("scene");
 const group = document.getElementById("group");
 
 const front = document.getElementById("front");
+const closedPapers = document.getElementById("closedPapers");
 const back = document.getElementById("back");
 
 const paper = document.getElementById("paper");
@@ -440,6 +462,8 @@ function draw(t) {
 
   hinge.style.opacity =
     Math.sin(t * Math.PI) * 0.6;
+
+  closedPapers.style.opacity = 1 - smooth(t / 0.3);
 
   if (t <= 0.5) {
 
@@ -608,7 +632,7 @@ function renderRanks(data) {
 
     const playerLabel = isYou
       ? "YOU"
-      : "P" + String(item.rank).padStart(2, "0");
+      : "PLAYER " + item.rank;
 
     // 1. RANK
     addCell(
@@ -652,7 +676,7 @@ function renderRanks(data) {
 
     // 6. EVENT
     addCell(
-      `+${item.positive_events}/-${item.negative_events}`,
+      `+${item.positive_events} / -${item.negative_events}`,
       SETTINGS.EVENT_X,
       y,
       isYou
