@@ -1,18 +1,15 @@
-// Count players first. Separators only describe skipped ranges.
+// Use the same ranked entries on every live leaderboard. The papers decide
+// how much of this list is visible without squeezing the rows.
 function selectRankRows(data) {
   const sorted = [...data].sort((a, b) => Number(a.rank) - Number(b.rank));
-  if (sorted.length <= 20) return sorted;
+  if (sorted.length <= 10) return sorted;
 
   const selected = new Set();
-  for (let i = 0; i < 10; i++) selected.add(i);
-  for (let i = sorted.length - 5; i < sorted.length; i++) selected.add(i);
+  for (let i = 0; i < 6; i++) selected.add(i);
+  for (let i = sorted.length - 3; i < sorted.length; i++) selected.add(i);
 
   const mine = sorted.findIndex(player => player.is_you === true);
-  // Fill the five remaining places near YOU, or near the middle for a visitor.
-  const centre = mine < 0 ? Math.floor((sorted.length - 1) / 2) : mine;
-  const middle = Array.from({ length: sorted.length - 15 }, (_, i) => i + 10);
-  middle.sort((a, b) => Math.abs(a - centre) - Math.abs(b - centre) || a - b);
-  for (const index of middle.slice(0, 5)) selected.add(index);
+  if (mine >= 0) selected.add(mine);
 
   const rows = [];
   let previous = -1;
