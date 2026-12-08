@@ -170,7 +170,7 @@ body.crt-shutdown::before {
 /* 글리치 영상과 에러창 전체를 함께 접기 */
 #glitchOverlay.crt-shutting {
   transform-origin: center center;
-  animation: crtPowerOff 0.85s ease-in forwards;
+  animation: crtPowerOff 0.24s ease-in forwards;
 }
 
 /* 화면이 세로로 찌그러진 뒤 가로로 사라짐 */
@@ -224,7 +224,7 @@ body.crt-shutdown::after {
   opacity: 0;
   pointer-events: none;
 
-  animation: crtBeam 0.45s 0.43s ease-out forwards;
+  animation: crtBeam 0.16s 0.10s ease-out forwards;
 }
 
 /* 밝은 선이 점으로 줄어들며 사라짐 */
@@ -594,12 +594,12 @@ async function playGlitchVideo() {
 
   const finished = await new Promise(resolve => {
     video.addEventListener("timeupdate", () => {
-      if (video.currentTime >= 3.004) {
+      if (video.currentTime >= 2.65) {
         resolve(true);
         return;
       }
       if (Number.isFinite(video.duration) &&
-          video.duration - video.currentTime <= 0.25) {
+          video.duration - video.currentTime <= 0.65) {
         resolve(true);
       }
     }, { signal });
@@ -614,8 +614,6 @@ async function playGlitchVideo() {
   interactions.abort();
   hideScrollHint();
 
-  video.pause();
-
   if (!finished) {
     overlay.classList.remove("active", "visible");
     return;
@@ -627,7 +625,7 @@ async function playGlitchVideo() {
   window.projectSounds?.play("tvShutdown");
   document.body.classList.add("crt-shutdown");
   overlay.classList.add("crt-shutting");
-  await Promise.race([shutdown, wait(950)]);
+  await Promise.race([shutdown, wait(300)]);
   video.pause();
 }
 
