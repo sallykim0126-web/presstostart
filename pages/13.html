@@ -10,6 +10,7 @@
 
 <link rel="stylesheet" href="../assets/fonts/presto-fonts.css">
 <link rel="stylesheet" href="../assets/paper-rank.css?v=readable-20261208-2">
+<link rel="stylesheet" href="../assets/canonical-board.css?v=1">
 <style>
 * {
   box-sizing: border-box;
@@ -359,6 +360,7 @@ html, body {
 <div id="blink" aria-hidden="true">
 </div>
 
+<script src="../assets/canonical-board.js?v=1"></script>
 <script>
 (() => {
 
@@ -556,6 +558,7 @@ async function goToScene16() {
   blink.style.visibility = "hidden";
 
   busy = false;
+  CanonicalLeaderboard.show(advanceLeaderboard13);
 }
 
 /* ==========================================
@@ -867,7 +870,7 @@ async function loadRanks13() {
       throw new Error("Invalid leaderboard data");
     }
 
-    renderRanks13(data);
+    CanonicalLeaderboard.setData(data);
 
   } catch (error) {
 
@@ -913,6 +916,7 @@ if (testMode === "16") {
   scene = 16;
 
   resizeLeaderData();
+  setTimeout(() => CanonicalLeaderboard.show(advanceLeaderboard13), 0);
 }
 
 
@@ -939,7 +943,7 @@ const scene34 =
 const ending17 =
   document.getElementById("ending17");
 
-paperClickArea.addEventListener("click", async () => {
+async function advanceLeaderboard13() {
 
   if (scene !== 16) return;
   if (busy || paperMoved) return;
@@ -967,7 +971,9 @@ paperClickArea.addEventListener("click", async () => {
   // ⑤ 34-17.svg 등장
   ending17.hidden = false;
 
-});
+}
+
+paperClickArea.addEventListener("click", () => CanonicalLeaderboard.show(advanceLeaderboard13));
 
 
 

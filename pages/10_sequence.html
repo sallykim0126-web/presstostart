@@ -901,7 +901,8 @@ for (
   
 if (i === totalRows - 1) {
 
-  // 마지막 줄이 움직이는 동안 영상이 겹쳐 들어온다.
+  // Keep the complete TRY HARDER screen visible before the glitch begins.
+  await wait(2500);
   await playGlitchVideo();
 
   if (window.parent !== window) {

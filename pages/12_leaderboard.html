@@ -8,6 +8,7 @@
 
 <link rel="stylesheet" href="../assets/fonts/presto-fonts.css">
 <link rel="stylesheet" href="../assets/paper-rank.css?v=readable-20261208-2">
+<link rel="stylesheet" href="../assets/canonical-board.css?v=1">
 <style>
 * {
   box-sizing: border-box;
@@ -338,6 +339,7 @@ html, body {
   </div>
 </section>
 
+<script src="../assets/canonical-board.js?v=1"></script>
 <script>
 
 // ==========================================
@@ -487,7 +489,7 @@ function draw(t) {
   }
 
   // 폴더가 충분히 열린 뒤 종이 클릭 가능
-  rankRows.style.opacity = smooth((t - 0.72) / 0.1);
+  rankRows.style.opacity = 0;
 
   
 }
@@ -520,13 +522,13 @@ function animateFolder() {
     if (requestedProgress > folderProgress) {
       animateFolder();
     } else if (folderProgress === 1) {
-      setTimeout(() => {
+      CanonicalLeaderboard.show(() => {
         if (window.parent !== window) {
           window.parent.postMessage({ type: "NEXT_PAGE" }, window.location.origin);
         } else {
           window.location.href = "13.html";
         }
-      }, 2000);
+      });
     }
   }
 
@@ -738,7 +740,7 @@ async function loadRanks() {
       throw new Error("Invalid leaderboard data");
     }
 
-    renderRanks(data);
+    CanonicalLeaderboard.setData(data);
 
   } catch (error) {
     console.error("리더보드 로딩 실패:", error);
