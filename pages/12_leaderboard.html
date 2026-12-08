@@ -565,7 +565,7 @@ function renderRanks(data) {
   const lines = document.getElementById("physicalRankLines");
   lines.replaceChildren();
   selectRankRows(data).forEach((item, i) => {
-    const y = 270 + i * 42;
+    const y = 270 + i * 39;
     const values = item.gap ? [["···", 710]] : [
       [item.rank, 710], [item.is_you ? "YOU" : "PLAYER " + item.rank, 786],
       [item.clicks, 864], [item.starting, 947],
