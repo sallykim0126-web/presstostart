@@ -1,13 +1,15 @@
-/* Live data printed on the paper leaderboard. */
+/* Match the type and row spacing of the first leaderboard. */
 .paper-rank-cell {
   position: absolute;
-  color: #242424;
-  font: 400 var(--rank-font-size, 16px)/1.15 "IBM Plex Mono", monospace;
-  letter-spacing: 0.015em;
+  display: block;
+  font: 15px/1 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  color: #282828;
   white-space: nowrap;
-  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
 .paper-rank-cell.you {
-  color: #1717dc;
+  color: #1010e8;
+  font-weight: 700;
 }
