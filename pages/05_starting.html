@@ -468,8 +468,9 @@ function moveDrag(e) {
   // 화면 크기가 달라도 카드의 사원증 부분을 리더기까지 옮길 수 있게 제한
   const cardHeight = activeCard.getBoundingClientRect().height;
   const minY = -cardHeight * 0.8;
-  // Keep the image's open lanyard ends above the viewport while dragging.
-  const maxY = -cardHeight * 0.2;
+  // The male lanyard's highest open end sits about 20% down the image.
+  // Keep the card at its initial height so that end stays well above the viewport.
+  const maxY = -cardHeight * 0.32;
 
   activeCard.style.top =
     Math.max(minY, Math.min(newY, maxY)) + 'px';
