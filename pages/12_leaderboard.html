@@ -276,6 +276,9 @@ html, body {
   clip-path: inset(0 0 0 580px);
 }
 
+#rankRows { inset:auto; left:206px; top:20px; width:1366px; height:1000px; z-index:2; opacity:1; pointer-events:none; }
+#rankRows > img { position:absolute; inset:0; width:100%; height:100%; }
+#physicalRankLines { position:absolute; inset:0; }
 </style>
 <script src="../assets/project-sounds.js?v=office-loop"></script>
 <script src="../assets/project-scroll-hint.js?v=2"></script>
@@ -298,11 +301,11 @@ html, body {
         <div id="paper">
           <img
   class="folder-svg"
-  data-src="../assets/32-03.png"
+  data-src="../pages/06-01-hd.webp"
   decoding="async"
   alt=""
 >
-
+          <div id="rankRows"><img src="06-08-dynamic.svg" alt=""><div id="physicalRankLines"></div></div>
         </div>
 
         <!-- 폴더 안쪽 -->
@@ -329,7 +332,7 @@ html, body {
 >
         <div id="hinge"></div>
 
-        <div id="rankRows"></div>
+
 
       </div>
 
@@ -339,7 +342,7 @@ html, body {
   </div>
 </section>
 
-<script src="../assets/canonical-board.js?v=1"></script>
+
 <script>
 
 // ==========================================
@@ -411,14 +414,8 @@ const dark = document.getElementById("dark");
 
 const rankRows = document.getElementById("rankRows");
 
-// 리더보드 숫자 전체 이동 + 회전
-rankRows.style.transform =
-  `translate(${SETTINGS.RANK_MOVE_X}px, ${SETTINGS.RANK_MOVE_Y}px)
-   rotate(${SETTINGS.RANK_ROTATE}deg)`;
-
-// 회전 기준점
-rankRows.style.transformOrigin =
-  `${SETTINGS.PLAYER_X}px ${SETTINGS.RANK_START_Y}px`;
+rankRows.style.transform = "scale(1.18, .94) rotate(3deg)";
+rankRows.style.transformOrigin = "top left";
 
 const clamp = v => Math.min(1, Math.max(0, v));
 
@@ -489,7 +486,7 @@ function draw(t) {
   }
 
   // 폴더가 충분히 열린 뒤 종이 클릭 가능
-  rankRows.style.opacity = 0;
+  rankRows.style.opacity = 1;
 
   
 }
@@ -522,13 +519,13 @@ function animateFolder() {
     if (requestedProgress > folderProgress) {
       animateFolder();
     } else if (folderProgress === 1) {
-      CanonicalLeaderboard.show(() => {
+      setTimeout(() => {
         if (window.parent !== window) {
           window.parent.postMessage({ type: "NEXT_PAGE" }, window.location.origin);
         } else {
           window.location.href = "13.html";
         }
-      });
+      }, 2000);
     }
   }
 
@@ -591,111 +588,26 @@ window.addEventListener("keydown", event => {
 // ★ 리더보드 숫자 출력 ★
 // ==========================================
 
-function addCell(value, x, y, isYou = false) {
-
-  const cell = document.createElement("span");
-
-  cell.className =
-    "paper-rank-cell" + (isYou ? " you" : "");
-
-  cell.textContent = String(value ?? "");
-
-  cell.style.left = x + "px";
-  cell.style.top = y + "px";
-
-  rankRows.appendChild(cell);
-}
-
-
-// 실제 순위 데이터를 32-03 종이에 작성
-// ======================================
-// ★ 32-03.png에 맞춘 리더보드 출력 ★
-// ======================================
-// ======================================
-// ★ 순위 생략 + 본인 순위 표시 ★
-// ======================================
-
 function renderRanks(data) {
-  rankRows.replaceChildren();
-  const display = selectRankRows(data).slice(0, 10);
-
-  display.forEach((item, index) => {
-
-    const y =
-      SETTINGS.RANK_START_Y +
-      index * SETTINGS.RANK_GAP;
-
-    if (item.gap) {
-      addCell(":", SETTINGS.RANK_X, y);
-      return;
-    }
-
-    const isYou = item.is_you === true;
-
-    const playerLabel = isYou
-      ? "YOU"
-      : "P" + String(item.rank).padStart(2, "0");
-
-    // 1. RANK
-    addCell(
-      item.rank,
-      SETTINGS.RANK_X,
-      y,
-      isYou
-    );
-
-    // 2. PLAYER
-    addCell(
-      playerLabel,
-      SETTINGS.PLAYER_X,
-      y,
-      isYou
-    );
-
-    // 3. CLICK
-    addCell(
-      item.clicks,
-      SETTINGS.CLICK_X,
-      y,
-      isYou
-    );
-
-    // 4. STARTING
-    addCell(
-      item.starting,
-      SETTINGS.STARTING_X,
-      y,
-      isYou
-    );
-
-    // 5. EFFICIENCY
-    addCell(
-      Number(item.efficiency).toFixed(2),
-      SETTINGS.EFFICIENCY_X,
-      y,
-      isYou
-    );
-
-    // 6. EVENT
-    addCell(
-      `+${item.positive_events}/-${item.negative_events}`,
-      SETTINGS.EVENT_X,
-      y,
-      isYou
-    );
-
-    // 7. TIME
-    addCell(
-      "60s",
-      SETTINGS.TIME_X,
-      y,
-      isYou
-    );
-
+  const lines = document.getElementById("physicalRankLines");
+  lines.replaceChildren();
+  selectRankRows(data).forEach((item, i) => {
+    const line = document.createElement("div");
+    line.className = "rankLine" + (item.is_you ? " you" : "") + (item.gap ? " gap" : "");
+    line.style.top = (205 + i * 42) + "px";
+    const values = item.gap ? ["···", "", "", "", "", "", ""] : [
+      item.rank, item.is_you ? "YOU" : "PLAYER " + item.rank,
+      item.clicks, item.starting, Number(item.efficiency).toFixed(2),
+      "60s", "+" + item.positive_events + " / -" + item.negative_events
+    ];
+    values.forEach(value => {
+      const cell = document.createElement("span");
+      cell.textContent = String(value ?? "");
+      line.appendChild(cell);
+    });
+    lines.appendChild(line);
   });
-
 }
-
 
 // ==========================================
 // Supabase에서 실제 순위 불러오기
@@ -740,7 +652,7 @@ async function loadRanks() {
       throw new Error("Invalid leaderboard data");
     }
 
-    CanonicalLeaderboard.setData(data);
+    renderRanks(data);
 
   } catch (error) {
     console.error("리더보드 로딩 실패:", error);

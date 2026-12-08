@@ -257,6 +257,7 @@ html, body {
 }
 
 
+#leaderData .paper-rank-cell { font-size: 15px; }
 </style>
 <script src="../assets/project-sounds.js?v=office-loop"></script>
 <script src="../assets/project-scroll-hint.js?v=2"></script>
@@ -360,7 +361,7 @@ html, body {
 <div id="blink" aria-hidden="true">
 </div>
 
-<script src="../assets/canonical-board.js?v=1"></script>
+
 <script>
 (() => {
 
@@ -558,7 +559,7 @@ async function goToScene16() {
   blink.style.visibility = "hidden";
 
   busy = false;
-  CanonicalLeaderboard.show(advanceLeaderboard13);
+
 }
 
 /* ==========================================
@@ -747,13 +748,13 @@ function renderRanks13(data) {
 
   leaderData.replaceChildren();
 
-  const selected = selectRankRows(data).slice(0, 10);
+  const selected = selectRankRows(data);
 
   selected.forEach((item, index) => {
     const y = RANK13.START_Y + index * RANK13.GAP;
 
     if (item.gap) {
-      addLeaderCell13(":", RANK13.RANK_X, y);
+      addLeaderCell13("···", RANK13.RANK_X, y);
       return;
     }
 
@@ -761,7 +762,7 @@ function renderRanks13(data) {
 
     const playerLabel = isYou
       ? "YOU"
-      : "P" + String(item.rank).padStart(2, "0");
+      : "PLAYER " + item.rank;
 
     // 순위
     addLeaderCell13(
@@ -870,7 +871,7 @@ async function loadRanks13() {
       throw new Error("Invalid leaderboard data");
     }
 
-    CanonicalLeaderboard.setData(data);
+    renderRanks13(data);
 
   } catch (error) {
 
@@ -916,7 +917,7 @@ if (testMode === "16") {
   scene = 16;
 
   resizeLeaderData();
-  setTimeout(() => CanonicalLeaderboard.show(advanceLeaderboard13), 0);
+  prepareScene16Assets();
 }
 
 
@@ -973,7 +974,7 @@ async function advanceLeaderboard13() {
 
 }
 
-paperClickArea.addEventListener("click", () => CanonicalLeaderboard.show(advanceLeaderboard13));
+paperClickArea.addEventListener("click", advanceLeaderboard13);
 
 
 
