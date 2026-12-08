@@ -899,8 +899,7 @@ for (
   
 if (i === totalRows - 1) {
 
-  // Keep the complete TRY HARDER screen visible before the glitch begins.
-  await wait(2500);
+  // Cut away while the last TRY HARDER rows are still moving.
   await playGlitchVideo();
 
   if (window.parent !== window) {
