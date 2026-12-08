@@ -773,10 +773,8 @@ async function playGlitchVideo() {
       // Let the speech bubble stay on screen, then begin automatically.
       await wait(1500);
 
-      await blinkTo(() => {
-        document.getElementById("intro-screen").remove();
-        showRow(0);
-      });
+      document.getElementById("intro-screen").remove();
+      showRow(0);
 
 
       // ==========================================

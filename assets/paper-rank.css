@@ -2,7 +2,7 @@
 .paper-rank-cell {
   position: absolute;
   display: block;
-  font: 15px/1 'IBM Plex Mono', monospace;
+  font: 20px/1 'IBM Plex Mono', monospace;
   font-variant-numeric: tabular-nums;
   color: #282828;
   white-space: nowrap;

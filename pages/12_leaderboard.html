@@ -632,7 +632,7 @@ function renderRanks(data) {
 
     const playerLabel = isYou
       ? "YOU"
-      : "PLAYER " + item.rank;
+      : "P" + String(item.rank).padStart(2, "0");
 
     // 1. RANK
     addCell(
@@ -676,7 +676,7 @@ function renderRanks(data) {
 
     // 6. EVENT
     addCell(
-      `+${item.positive_events} / -${item.negative_events}`,
+      `+${item.positive_events}/-${item.negative_events}`,
       SETTINGS.EVENT_X,
       y,
       isYou
