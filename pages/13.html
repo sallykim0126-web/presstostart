@@ -259,6 +259,7 @@ html, body {
 
 #leaderData .paper-rank-cell { font-size: 23px; transform: translateY(-50%); }
 #leaderData .paper-rank-cell.center { transform: translate(-50%, -50%); text-align: center; }
+#leaderData .paper-rank-cell.player { font-size: 20px; }
 </style>
 <script src="../assets/project-sounds.js?v=office-loop"></script>
 <script src="../assets/project-scroll-hint.js?v=2"></script>
@@ -726,12 +727,12 @@ resizeLeaderData();
    숫자 한 개 출력
 ========================================== */
 
-function addLeaderCell13(value, x, y, isYou = false, centered = false) {
+function addLeaderCell13(value, x, y, isYou = false, centered = false, player = false) {
 
   const cell = document.createElement("span");
 
   cell.className =
-    "paper-rank-cell" + (isYou ? " you" : "") + (centered ? " center" : "");
+    "paper-rank-cell" + (isYou ? " you" : "") + (centered ? " center" : "") + (player ? " player" : "");
 
   cell.textContent = String(value ?? "");
 
@@ -778,7 +779,9 @@ function renderRanks13(data) {
       playerLabel,
       RANK13.PLAYER_X,
       y,
-      isYou
+      isYou,
+      false,
+      true
     );
 
     // 클릭
