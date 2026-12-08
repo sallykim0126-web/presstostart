@@ -264,7 +264,7 @@ html, body {
 
 #rankRows { inset:0; z-index:2; opacity:0; }
 #physicalRankLines { position:absolute; inset:0; transform:rotate(3.3deg); transform-origin:950px 310px; }
-#physicalRankLines .paper-rank-cell { font-size:19px; transform:translateY(-50%); }
+#physicalRankLines .paper-rank-cell { font-size:16px; transform:translate(-50%,-50%); text-align:center; }
 </style>
 <script src="../assets/project-sounds.js?v=office-loop"></script>
 <script src="../assets/project-scroll-hint.js?v=2"></script>
@@ -567,10 +567,10 @@ function renderRanks(data) {
   selectRankRows(data).forEach((item, i) => {
     const y = 270 + i * 42;
     const values = item.gap ? [["···", 710]] : [
-      [item.rank, 710], [item.is_you ? "YOU" : "PLAYER " + item.rank, 783],
-      [item.clicks, 857], [item.starting, 940],
-      [Number(item.efficiency).toFixed(2), 1045],
-      ["+" + item.positive_events + "/-" + item.negative_events, 1128], ["60s", 1220]
+      [item.rank, 710], [item.is_you ? "YOU" : "PLAYER " + item.rank, 786],
+      [item.clicks, 864], [item.starting, 947],
+      [Number(item.efficiency).toFixed(2), 1048],
+      ["+" + item.positive_events + "/-" + item.negative_events, 1146], ["60s", 1210]
     ];
     values.forEach(([value, x]) => {
       const cell = document.createElement("span");

@@ -258,6 +258,7 @@ html, body {
 
 
 #leaderData .paper-rank-cell { font-size: 23px; transform: translateY(-50%); }
+#leaderData .paper-rank-cell.center { transform: translate(-50%, -50%); text-align: center; }
 </style>
 <script src="../assets/project-sounds.js?v=office-loop"></script>
 <script src="../assets/project-scroll-hint.js?v=2"></script>
@@ -687,11 +688,11 @@ const RANK13 = {
 
   RANK_X: 715,
   PLAYER_X: 790,
-  CLICK_X: 920,
-  STARTING_X: 1050,
-  EFFICIENCY_X: 1190,
-  EVENT_X: 1380,
-  TIME_X: 1490
+  CLICK_X: 950,
+  STARTING_X: 1090,
+  EFFICIENCY_X: 1270,
+  EVENT_X: 1420,
+  TIME_X: 1525
 };
 
 const leaderDataScale =
@@ -725,12 +726,12 @@ resizeLeaderData();
    숫자 한 개 출력
 ========================================== */
 
-function addLeaderCell13(value, x, y, isYou = false) {
+function addLeaderCell13(value, x, y, isYou = false, centered = false) {
 
   const cell = document.createElement("span");
 
   cell.className =
-    "paper-rank-cell" + (isYou ? " you" : "");
+    "paper-rank-cell" + (isYou ? " you" : "") + (centered ? " center" : "");
 
   cell.textContent = String(value ?? "");
 
@@ -785,7 +786,8 @@ function renderRanks13(data) {
       item.clicks,
       RANK13.CLICK_X,
       y,
-      isYou
+      isYou,
+      true
     );
 
     // 시작 자원
@@ -793,7 +795,8 @@ function renderRanks13(data) {
       item.starting,
       RANK13.STARTING_X,
       y,
-      isYou
+      isYou,
+      true
     );
 
     // 효율성
@@ -801,7 +804,8 @@ function renderRanks13(data) {
       Number(item.efficiency).toFixed(2),
       RANK13.EFFICIENCY_X,
       y,
-      isYou
+      isYou,
+      true
     );
 
     // 이벤트
@@ -809,7 +813,8 @@ function renderRanks13(data) {
       `+${item.positive_events}/-${item.negative_events}`,
       RANK13.EVENT_X,
       y,
-      isYou
+      isYou,
+      true
     );
 
     // 시간
@@ -817,7 +822,8 @@ function renderRanks13(data) {
       "60s",
       RANK13.TIME_X,
       y,
-      isYou
+      isYou,
+      true
     );
 
   });
